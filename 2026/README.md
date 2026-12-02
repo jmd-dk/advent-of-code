@@ -2,18 +2,18 @@
 *My solutions to the [2026 Advent of Code](https://adventofcode.com/2026/)
 puzzles, written in **Python** (≥ 3.16)*
 
-[🌟🌟](solution/01/solve.py)
-[⚫⚫](solution/02/solve.py)
-[⚫⚫](solution/03/solve.py)
-[⚫⚫](solution/04/solve.py)
-[⚫⚫](solution/05/solve.py)
-[⚫⚫](solution/06/solve.py)
-[⚫⚫](solution/07/solve.py)
-[⚫⚫](solution/08/solve.py)
-[⚫⚫](solution/09/solve.py)
-[⚫⚫](solution/10/solve.py)
-[⚫⚫](solution/11/solve.py)
-[⚫⚫](solution/12/solve.py)
+[🌟](solution/01/solve.py)
+[🌟](solution/02/solve.py)
+[⚫](solution/03/solve.py)
+[⚫](solution/04/solve.py)
+[⚫](solution/05/solve.py)
+[⚫](solution/06/solve.py)
+[⚫](solution/07/solve.py)
+[⚫](solution/08/solve.py)
+[⚫](solution/09/solve.py)
+[⚫](solution/10/solve.py)
+[⚫](solution/11/solve.py)
+[⚫](solution/12/solve.py)
 
 
 </br>

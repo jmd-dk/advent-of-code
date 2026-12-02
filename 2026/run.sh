@@ -15,7 +15,8 @@ check() {
     local part="$1"
     local a="${answer_correct[part - 1]}"
     local b="${answer[part - 1]}"
-    local line="day $day, part $part: ${answer[part - 1]}    "
+    local line
+    printf -v line 'day %s, part %s:%10s  ' "$day" "$part" "${answer[part - 1]}"
     if [ -z "$a" ] || [ -z "$b" ]; then
         line+=$'\x1b[33m?\x1b[0m'
     elif [ "$a" == "$b" ]; then
