@@ -16,7 +16,7 @@ check() {
     local a="${answer_correct[part - 1]}"
     local b="${answer[part - 1]}"
     local line
-    printf -v line 'day %s, part %s:%10s  ' "$day" "$part" "${answer[part - 1]}"
+    printf -v line 'day %s, part %s:%17s  ' "$day" "$part" "${answer[part - 1]}"
     if [ -z "$a" ] || [ -z "$b" ]; then
         line+=$'\x1b[33m?\x1b[0m'
     elif [ "$a" == "$b" ]; then
@@ -29,6 +29,8 @@ check() {
 }
 
 pycode="
+import copy
+import inspect
 import time
 import solve
 
@@ -42,17 +44,24 @@ def format_time(t):
     else:
         return f'{1e9 * t:.0f}\u00A0ns'
 
-def run(funcname):
+def run(funcname, input_data):
     if func := getattr(solve, funcname, None):
-        func(input_data)  # warm-up
+        unpack = len(inspect.signature(func).parameters) > 1
+        def call():
+            if unpack:
+                return func(*input_data)
+            else:
+                return func(input_data)
+        call()  # warm-up
         tic = time.perf_counter()
-        answer = func(input_data)
+        answer = call()
         toc = time.perf_counter()
         print(answer, format_time(toc - tic), end=' ')
 
-input_data = solve.read()
-run('solve_one')
-run('solve_two')
+input_data_one = solve.read()
+input_data_two = copy.deepcopy(input_data_one)
+run('solve_one', input_data_one)
+run('solve_two', input_data_two)
 "
 
 for day in "${days[@]}"; do
